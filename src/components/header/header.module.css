@@ -1,0 +1,87 @@
+.header {
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  border-bottom: 2px solid rgb(144, 144, 144);
+  background: rgb(227, 225, 225);
+  position: relative;
+}
+.logo {
+  font-size: 48px;
+}
+.menu {
+  font-size: 35px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #202020;
+
+  display: none;
+}
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navLinks {
+  margin-left: 30px;
+}
+.navLink {
+  font-size: 15px;
+  margin: 0 12px;
+  font-weight: 500;
+}
+.right {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+.btn {
+  background-color: blueviolet;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 10px;
+  font-size: 15px;
+  transition: 0.3s all;
+}
+.btn:hover {
+  background-color: darkblue;
+}
+.navLink:hover {
+  color: darkblue;
+}
+
+@media (max-width: 721px) {
+  .logo {
+    display: none;
+  }
+  .menu {
+    display: block;
+  }
+  .navLinksWrapper {
+    position: absolute;
+    left: 0;
+    top: 100%;
+    width: 100%;
+    z-index: 100;
+    background-color: rgb(225, 225, 225);
+    transition: all 0.5s ease;
+    clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+  }
+  .navLinks {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: start;
+    margin-left: 0;
+    padding-left: 30px;
+    padding-bottom: 10px;
+  }
+  .navLink {
+    padding: 0;
+    margin: 12px 0;
+  }
+}

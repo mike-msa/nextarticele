@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ededed;
+}
+
+body {
+  background: var(--background);
+}
+
+.fix-height {
+  min-height: calc(100vh - 170px);
+}
+.overflow-height {
+  height: calc(100vh - 170px);
+}
+
+button:disabled {
+  cursor: none;
+}

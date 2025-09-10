@@ -1,0 +1,64 @@
+"use client";
+
+import React, { useState } from "react";
+import { toast } from "react-toastify";
+import { useRouter } from "next/navigation";
+import axios from "axios";
+import { DOMAIN } from "@/utils/constant";
+import { ButtonSpinner } from "@/components/comments/ButtonSpinner";
+
+const LoginForm = () => {
+  const router = useRouter();
+
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const formSubmitHandler = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (email == "") return toast.error("email is required");
+    if (password == "") return toast.error("password is required");
+
+    try {
+      setLoading(true);
+      await axios.post(`${DOMAIN}/api/users/login`, { email, password });
+      router.replace("/");
+      setLoading(false);
+      router.refresh();
+    } catch (error: any) {
+      toast.error(error?.response?.data.message);
+      setLoading(false);
+      console.log(error);
+    }
+  };
+
+  return (
+    <form onSubmit={formSubmitHandler} className="flex flex-col">
+      <input
+        className="mb-4 rounded border-gray-400 border p-2 text-xl"
+        type="email"
+        placeholder="enter ur email"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+      />
+      <input
+        className="mb-4 rounded border-gray-400  border p-2 text-xl"
+        type="password"
+        placeholder="enter ur password"
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+      />
+      <button
+        disabled={loading}
+        className={`${
+          loading ? "bg-gray-400" : "bg-blue-500"
+        } mb-4 rounded border-gray-400 border p-2 text-xl text-white`}
+        type="submit"
+      >
+        {loading ? <ButtonSpinner /> : "Login"}
+      </button>
+    </form>
+  );
+};
+
+export default LoginForm;
